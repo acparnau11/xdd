@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   BODYBUILDING PERFORMANCE OS 2027 — Design tokens
+   Identidad: negro profundo, gris antracita, blanco hueso, dorado discreto.
+   ========================================================================== */
+@theme {
+  /* Superficies */
+  --color-void: #050506;
+  --color-carbon: #0c0e12;
+  --color-graphite: #14161c;
+  --color-steel: #1d2029;
+  --color-edge: #2a2e3a;
+
+  /* Texto */
+  --color-bone: #f2f1ea;
+  --color-ash: #8f95a3;
+  --color-dim: #5c6270;
+
+  /* Acento dorado */
+  --color-gold: #d4af37;
+  --color-gold-bright: #e8c964;
+  --color-gold-dim: #8a7426;
+
+  /* Semánticos */
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+  --color-info: #60a5fa;
+
+  /* Tipografía */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-void);
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* Área segura iPhone (notch / home indicator) */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-edge);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Números tabulares para datos */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animación de entrada suave */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.25s ease-out both;
+}
+
+/* Foco visible accesible */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
