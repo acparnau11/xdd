@@ -17,10 +17,12 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 
 ## FASE 2 — SEGUIMIENTO DEPORTIVO
 - ✅ Physique Tracker: registro de peso (upsert por día), perímetros (13 medidas), histórico, gráfico con media móvil
-- ⬜ Nutrition Center: alimentos, registros, macros, agua
-- ⬜ Base de datos de alimentos + personalizados + marcas + seed de ejercicios
+- ✅ Nutrition Center MVP: registro de ingestas con macros resueltos en servidor, alimentos personalizados, buscador, agua y pasos
+- ✅ Seed de ~60 ejercicios (biblioteca global) — pendiente de ejecutar en Supabase por el usuario
+- ✅ Calculadoras con UI real: TDEE (Mifflin/Katch), macros, ritmo de peso, 1RM Epley, hidratación, conversor
+- 🔒 Ejecutar 0002_grants.sql en Supabase (bloquea lectura/escritura de datos)
 - ⬜ Recetas y plantillas de comidas
-- ⬜ Calculadoras nutricionales (TMB, TDEE, macros, ritmo) — núcleo calculado y testado, falta UI
+- ⬜ Base de datos global de alimentos (seed nutricional)
 - ⬜ Training Center: rutinas, constructor, biblioteca de ejercicios
 - ⬜ Registro de sesiones y series (interfaz móvil rápida)
 - ⬜ Análisis de entrenamiento: volumen, progresión, 1RM, récords — núcleo testado, falta UI
@@ -30,6 +32,7 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 
 ## FASE 3 — ANÁLISIS AVANZADO
 - ⬜ Recovery Center: sueño, HRV, fatiga, tendencia (score transparente testado, falta UI/BD)
+- ✅ Next 16.5: Cache Components exige `export const instant = false` en rutas que leen sesión (layout shell + raíz)
 - ⬜ Health Analytics: analíticas, PA, FC
 - ⬜ Performance Intelligence: cruces de datos, informes
 - ⬜ Annual Preparation Planner
