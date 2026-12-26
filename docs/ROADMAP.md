@@ -12,22 +12,23 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ✅ Shell de aplicación: sidebar escritorio, drawer + bottom-nav móvil, 14 módulos naverables
 - ✅ Perfil deportivo editable (Server Action + Zod en servidor)
 - ✅ Main Dashboard con widgets reales: peso actual, media 7d, cambio semanal, completitud de perfil, gráfico de evolución, grid de módulos
-- 🔒 Proyecto Supabase del usuario (URL + anon key) → desbloquea persistencia real
-- ✅ Build de producción y smoke test runtime (19 rutas, PPR en dinámicas)
+- ✅ Proyecto Supabase del usuario conectado (URL + publishable key + service key en .env.local; migración 0001 + 0002 + seed ejecutados)
+- ✅ Build de producción y smoke test runtime (19 rutas)
 
 ## FASE 2 — SEGUIMIENTO DEPORTIVO
 - ✅ Physique Tracker: registro de peso (upsert por día), perímetros (13 medidas), histórico, gráfico con media móvil
 - ✅ Nutrition Center MVP: registro de ingestas con macros resueltos en servidor, alimentos personalizados, buscador, agua y pasos
-- ✅ Seed de ~60 ejercicios (biblioteca global) — pendiente de ejecutar en Supabase por el usuario
+- ✅ Seed de 46 ejercicios cargado en Supabase (biblioteca global; arrays text[] con sintaxis correcta)
 - ✅ Calculadoras con UI real: TDEE (Mifflin/Katch), macros, ritmo de peso, 1RM Epley, hidratación, conversor
-- 🔒 Ejecutar 0002_grants.sql en Supabase (bloquea lectura/escritura de datos)
+- ✅ GRANTs ejecutados (0002) — API verificada con clave publishable (200 OK)
 - ⬜ Recetas y plantillas de comidas
 - ⬜ Base de datos global de alimentos (seed nutricional)
-- ⬜ Training Center: rutinas, constructor, biblioteca de ejercicios
-- ⬜ Registro de sesiones y series (interfaz móvil rápida)
-- ⬜ Análisis de entrenamiento: volumen, progresión, 1RM, récords — núcleo testado, falta UI
+- ✅ Training Center MVP: sesión en curso, registro rápido de series, eliminar serie, finalizar con duración, volumen semanal por grupo muscular, historial con tonnage, biblioteca con búsqueda/filtro
+- ⬜ Constructor de rutinas (PPL/Arnold/Upper-Lower) y planificación por bloques
+- ⬜ Análisis de entrenamiento: progresión de cargas, récords personales, comparación entre bloques (núcleo testado: detectStall, best1RM)
 - ⬜ Fotografías + comparador
-- ⬜ Cardio & Activity: pasos, cardio, estadísticas
+- ✅ Pasos: registro diario (upsert por fecha) en Nutrition
+- ⬜ Cardio & Activity: sesiones de cardio + estadísticas (módulo placeholder)
 - ⬜ Daily Journal con calendario
 
 ## FASE 3 — ANÁLISIS AVANZADO
