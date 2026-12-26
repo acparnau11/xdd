@@ -36,7 +36,8 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ✅ Next 16.5: Cache Components exige `export const instant = false` en rutas que leen sesión (layout shell + raíz)
 - ✅ Cardio MVP: registro con kcal siempre marcadas como estimadas, stats 7d, tabla 30d por actividad, histórico
 - ✅ Daily Journal MVP: calendario mensual con marcadores, resumen objetivo del día (peso/kcal/proteína/series/sueño/HRV/pasos/agua/cardio), entrada subjetiva (ánimo/estado), búsqueda histórica ilike
-- ⬜ Health Analytics: analíticas, PA, FC
+- ✅ Health Analytics MVP: analíticas con categoría/parámetro/unidad/rango de referencia, flags fuera-de-rango (contra refs del laboratorio, sin interpretación clínica), evolución por parámetro con banda de rango, registro de PA+FC con histórico
+- ✅ Cuenta del usuario creada y verificada server-side (trigger handle_new_user → perfil automático)
 - ⬜ Performance Intelligence: cruces de datos, informes
 - ⬜ Annual Preparation Planner
 - ✅ Calculadoras con UI real (6 calculadoras)
