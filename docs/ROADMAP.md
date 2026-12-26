@@ -32,12 +32,14 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ⬜ Daily Journal con calendario
 
 ## FASE 3 — ANÁLISIS AVANZADO
-- ⬜ Recovery Center: sueño, HRV, fatiga, tendencia (score transparente testado, falta UI/BD)
+- ✅ Recovery Center MVP: sueño + recuperación (FCR, HRV, fatiga, estrés, agujas…), score transparente con desglose de componentes, base HRV = media 30d, tendencia 30d (barras+línea). Migración 0003 (unique por día) opcional-recomendada
 - ✅ Next 16.5: Cache Components exige `export const instant = false` en rutas que leen sesión (layout shell + raíz)
+- ✅ Cardio MVP: registro con kcal siempre marcadas como estimadas, stats 7d, tabla 30d por actividad, histórico
+- ✅ Daily Journal MVP: calendario mensual con marcadores, resumen objetivo del día (peso/kcal/proteína/series/sueño/HRV/pasos/agua/cardio), entrada subjetiva (ánimo/estado), búsqueda histórica ilike
 - ⬜ Health Analytics: analíticas, PA, FC
 - ⬜ Performance Intelligence: cruces de datos, informes
 - ⬜ Annual Preparation Planner
-- ⬜ Calculadoras avanzadas completas (UI)
+- ✅ Calculadoras con UI real (6 calculadoras)
 - ⬜ Reports & Statistics + export CSV
 
 ## FASE 4 — INTELIGENCIA ARTIFICIAL
