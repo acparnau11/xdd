@@ -3,6 +3,13 @@ import { isSupabaseConfigured } from "@/lib/config";
 import { getServerClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/shell/sidebar";
 
+/**
+ * Todas las rutas de este grupo leen la sesión (cookies) en cada petición.
+ * Con Cache Components, `instant = false` permite rutas bloqueantes en el
+ * servidor (equivalente al antiguo force-dynamic). Optimización a PPR: Fase 5.
+ */
+export const instant = false;
+
 export default async function ShellLayout({
   children,
 }: {
