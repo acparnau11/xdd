@@ -1,30 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getServerClient } from "@/lib/supabase/server";
+import { EXPORT_TABLES, EXPORT_TABLES_BY_KEY } from "@/lib/reports/export-tables";
 
 /**
  * Exportación CSV de datos del usuario autenticado.
- * - Allowlist estricta de tablas (nunca se exportan tablas arbitrarias).
+ * - Allowlist estricta de tablas (nunca se exportan tablas arbitrarias);
+ *   el catálogo compartido vive en @/lib/reports/export-tables.
  * - El filtro user_id lo impone RLS además del explícito.
  * - BOM UTF-8 para compatibilidad con Excel.
  */
-
-const EXPORTABLE_TABLES: Record<string, { dateColumn: string | null }> = {
-  weight_logs: { dateColumn: "logged_at" },
-  measurements: { dateColumn: "measured_at" },
-  nutrition_logs: { dateColumn: "logged_at" },
-  water_logs: { dateColumn: "water_date" },
-  steps_logs: { dateColumn: "step_date" },
-  cardio_logs: { dateColumn: "cardio_date" },
-  sleep_logs: { dateColumn: "sleep_date" },
-  recovery_logs: { dateColumn: "recovery_date" },
-  lab_results: { dateColumn: "tested_at" },
-  blood_pressure_logs: { dateColumn: "measured_at" },
-  sessions: { dateColumn: "session_date" },
-  session_sets: { dateColumn: "created_at" },
-  journal_entries: { dateColumn: "entry_date" },
-  phases: { dateColumn: "start_date" },
-  goals: { dateColumn: "created_at" },
-};
 
 const MAX_ROWS = 100_000;
 
@@ -49,10 +33,10 @@ export async function GET(request: NextRequest) {
   const from = params.get("from");
   const to = params.get("to");
 
-  const spec = EXPORTABLE_TABLES[table];
+  const spec = EXPORT_TABLES_BY_KEY[table];
   if (!spec) {
     return NextResponse.json(
-      { error: `Tabla no exportable. Permitidas: ${Object.keys(EXPORTABLE_TABLES).join(", ")}` },
+      { error: `Tabla no exportable. Permitidas: ${EXPORT_TABLES.map((t) => t.table).join(", ")}` },
       { status: 400 },
     );
   }

@@ -6,7 +6,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { WeightChart, type WeightPoint } from "@/components/dashboard/weight-chart";
 import { NAV_ITEMS } from "@/components/shell/nav-config";
-import { Scale, TrendingUp, Target, CalendarDays } from "lucide-react";
+import { Scale, Target, CalendarDays } from "lucide-react";
 
 export const metadata = { title: "Dashboard" };
 

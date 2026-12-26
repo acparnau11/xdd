@@ -1,6 +1,5 @@
 import { getServerClient } from "@/lib/supabase/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/states";
 import { JournalCalendar } from "@/components/journal/calendar";
 import { JournalEntryForm } from "@/components/journal/entry-form";
 import { Search } from "lucide-react";

@@ -3,6 +3,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { Badge } from "@/components/ui/badge";
 import { GenerateReportForm, AcceptanceButtons } from "@/components/reports/report-forms";
+import { ExportCard } from "@/components/reports/export-card";
 import type { ReportContent } from "@/lib/reports/aggregate";
 
 export const metadata = { title: "Informes" };
@@ -63,6 +64,8 @@ export default async function ReportsPage() {
           ))}
         </div>
       )}
+
+      <ExportCard />
     </div>
   );
 }

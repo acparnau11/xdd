@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { sessionSetSchema } from "@/lib/validation/schemas";
 import { getServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { buildRoutineSnapshot, type RoutineSnapshotEntry } from "@/lib/training/routine";
 
 export interface ActionState {
   error?: string;
@@ -19,6 +20,18 @@ async function requireUserId(): Promise<string> {
   return user.id;
 }
 
+/** Fila cruda de routine_exercises con el ejercicio embebido (objeto o array). */
+interface RoutineExerciseDbRow {
+  exercise_id: string;
+  day_name: string | null;
+  day_order: number | null;
+  order_index: number;
+  target_sets: number | null;
+  target_reps: string | null;
+  target_rir: number | null;
+  exercises: { name: string; primary_muscle: string } | { name: string; primary_muscle: string }[] | null;
+}
+
 /** Inicia una sesión de entrenamiento (status in_progress). */
 export async function startSession(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const userId = await requireUserId();
@@ -27,11 +40,48 @@ export async function startSession(_prev: ActionState, formData: FormData): Prom
   const routineId = (formData.get("routine_id") as string) || null;
   const note = (formData.get("note") as string) || null;
 
+  // "Foto del plan al iniciar": si hay rutina, se snapshotean sus ejercicios
+  // para que el plan quede inmutable aunque la rutina cambie después.
+  let snapshot: RoutineSnapshotEntry[] | null = null;
+  if (routineId) {
+    const { data: routine } = await supabase
+      .from("routines")
+      .select("id")
+      .eq("id", routineId)
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (!routine) return { error: "Rutina no encontrada" };
+
+    const { data: rx } = await supabase
+      .from("routine_exercises")
+      .select("exercise_id, day_name, day_order, order_index, target_sets, target_reps, target_rir, exercises(name, primary_muscle)")
+      .eq("routine_id", routineId)
+      .eq("user_id", userId);
+
+    snapshot = buildRoutineSnapshot(
+      ((rx ?? []) as RoutineExerciseDbRow[]).map((r) => {
+        const ex = Array.isArray(r.exercises) ? r.exercises[0] : r.exercises;
+        return {
+          exercise_id: r.exercise_id,
+          exercise_name: ex?.name ?? "—",
+          primary_muscle: ex?.primary_muscle ?? null,
+          day_name: r.day_name,
+          day_order: r.day_order,
+          order_index: r.order_index,
+          target_sets: r.target_sets,
+          target_reps: r.target_reps,
+          target_rir: r.target_rir,
+        };
+      }),
+    );
+  }
+
   const { data, error } = await supabase
     .from("sessions")
     .insert({
       user_id: userId,
       routine_id: routineId || null,
+      routine_exercise_snapshot: snapshot,
       note: note || null,
       started_at: new Date().toISOString(),
       status: "in_progress",

@@ -5,14 +5,11 @@ import { useFormState, useFormStatus } from "react-dom";
 import { startSession, addSet, deleteSet, finishSession, type ActionState } from "@/app/(shell)/training/actions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Play, Square, Trash2, Search, Dumbbell, Plus } from "lucide-react";
+import { ExercisePicker, type ExerciseLite } from "./exercise-picker";
+import { groupByDay, formatTargets, type RoutineSnapshotEntry } from "@/lib/training/routine";
+import { CheckCircle2, Play, Square, Trash2, Dumbbell, Plus } from "lucide-react";
 
-export interface ExerciseLite {
-  id: string;
-  name: string;
-  primary_muscle: string;
-  equipment: string | null;
-}
+export type { ExerciseLite };
 
 export interface LoggedSet {
   id: string;
@@ -41,89 +38,18 @@ function Feedback({ state }: { state: ActionState }) {
   return null;
 }
 
-/** Selector de ejercicio con búsqueda (patrón datalist-friendly). */
-function ExercisePicker({
-  exercises,
-  value,
-  onChange,
-}: {
-  exercises: ExerciseLite[];
-  value: string | null;
-  onChange: (id: string | null) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const selected = exercises.find((e) => e.id === value);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return exercises.slice(0, 10);
-    return exercises
-      .filter((e) => e.name.toLowerCase().includes(q) || e.primary_muscle.includes(q))
-      .slice(0, 10);
-  }, [exercises, query]);
-
-  return (
-    <div className="relative">
-      {selected ? (
-        <button
-          type="button"
-          onClick={() => {
-            onChange(null);
-            setQuery("");
-          }}
-          className="flex w-full items-center justify-between gap-2 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2.5 text-left text-sm"
-          title="Cambiar ejercicio"
-        >
-          <span className="truncate font-medium">
-            {selected.name}{" "}
-            <span className="text-xs text-ash">· {selected.primary_muscle}</span>
-          </span>
-          <span className="text-[10px] text-dim">cambiar</span>
-        </button>
-      ) : (
-        <>
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-dim" aria-hidden />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar ejercicio…"
-            className="h-11 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
-            aria-label="Buscar ejercicio"
-          />
-          {query.trim() !== "" && (
-            <ul className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-edge bg-graphite shadow-xl">
-              {filtered.map((e) => (
-                <li key={e.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange(e.id);
-                      setQuery("");
-                    }}
-                    className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-steel/60"
-                  >
-                    <span className="truncate">{e.name}</span>
-                    <span className="shrink-0 text-[10px] text-dim">{e.primary_muscle}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
-
 /** Logger de la sesión activa: registro rápido de series. */
 export function SessionLogger({
   sessionId,
   sets,
   exercises,
+  plan,
 }: {
   sessionId: string | null;
   sets: LoggedSet[];
   exercises: ExerciseLite[];
+  /** Foto del plan (snapshot) si la sesión se inició desde una rutina. */
+  plan?: RoutineSnapshotEntry[] | null;
 }) {
   const [addState, addAction] = useFormState<ActionState, FormData>(addSet, {});
   const [delState, delAction] = useFormState<ActionState, FormData>(deleteSet, {});
@@ -140,17 +66,8 @@ export function SessionLogger({
     return count + 1;
   }, [sets, selectedExercise]);
 
-  if (!sessionId) {
-    return (
-      <form action={startAction} className="flex flex-col gap-3">
-        <input type="hidden" name="note" value="" />
-        <SubmitButton label="Iniciar sesión de entrenamiento" icon={<Play className="size-4" aria-hidden />} />
-        <Feedback state={startState} />
-      </form>
-    );
-  }
-
-  // Agrupar series por ejercicio respetando el orden de registro
+  // Agrupar series por ejercicio respetando el orden de registro.
+  // OJO: los hooks deben ir antes de todo early return (regla de React).
   const groups = useMemo(() => {
     const map = new Map<string, { name: string; sets: LoggedSet[] }>();
     for (const s of sets) {
@@ -160,6 +77,16 @@ export function SessionLogger({
     }
     return [...map.entries()];
   }, [sets]);
+
+  if (!sessionId) {
+    return (
+      <form action={startAction} className="flex flex-col gap-3">
+        <input type="hidden" name="note" value="" />
+        <SubmitButton label="Iniciar sesión de entrenamiento" icon={<Play className="size-4" aria-hidden />} />
+        <Feedback state={startState} />
+      </form>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -172,6 +99,32 @@ export function SessionLogger({
           <SubmitButton label="Finalizar" icon={<Square className="size-3.5" aria-hidden />} variant="danger" size="sm" />
         </form>
       </div>
+
+      {/* Plan de la sesión (solo si se inició desde una rutina) */}
+      {plan && plan.length > 0 && (
+        <details className="rounded-lg border border-edge bg-carbon/60 px-3 py-2">
+          <summary className="cursor-pointer text-xs text-gold">
+            Plan de la sesión · {plan.length} ejercicios
+          </summary>
+          <div className="mt-2 flex flex-col gap-2">
+            {groupByDay(plan).map((g) => (
+              <div key={g.day || "__sin_dia"}>
+                {g.day && (
+                  <p className="text-[10px] font-semibold tracking-wider text-dim uppercase">{g.day}</p>
+                )}
+                <ul className="flex flex-col gap-0.5">
+                  {g.items.map((e) => (
+                    <li key={`${e.exercise_id}-${e.order_index}`} className="flex items-center gap-2 text-xs text-ash">
+                      <span className="min-w-0 flex-1 truncate">{e.name}</span>
+                      <span className="tabular shrink-0 text-dim">{formatTargets(e) || "objetivo libre"}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
 
       {/* Registro rápido de series */}
       <form action={addAction} className="flex flex-col gap-3 rounded-lg border border-edge bg-carbon/60 p-3">

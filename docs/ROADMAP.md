@@ -24,12 +24,12 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ⬜ Recetas y plantillas de comidas
 - ⬜ Base de datos global de alimentos (seed nutricional)
 - ✅ Training Center MVP: sesión en curso, registro rápido de series, eliminar serie, finalizar con duración, volumen semanal por grupo muscular, historial con tonnage, biblioteca con búsqueda/filtro
-- ⬜ Constructor de rutinas (PPL/Arnold/Upper-Lower) y planificación por bloques
+- ✅ Constructor de rutinas: CRUD de plantillas (nombre, split PPL/Arnold/Upper-Lower/Full body/personalizada), ejercicios con objetivos (series × reps @RIR), agrupación por día con orden automático, vinculación a fases del planificador (bloques), iniciar sesión desde rutina con snapshot inmutable del plan (sessions.routine_exercise_snapshot) visible durante el registro
 - ⬜ Análisis de entrenamiento: progresión de cargas, récords personales, comparación entre bloques (núcleo testado: detectStall, best1RM)
 - ⬜ Fotografías + comparador
 - ✅ Pasos: registro diario (upsert por fecha) en Nutrition
-- ⬜ Cardio & Activity: sesiones de cardio + estadísticas (módulo placeholder)
-- ⬜ Daily Journal con calendario
+- ✅ Cardio & Activity (entregado en Fase 3 — ver "Cardio MVP")
+- ✅ Daily Journal con calendario (entregado en Fase 3 — ver "Daily Journal MVP")
 
 ## FASE 3 — ANÁLISIS AVANZADO
 - ✅ Recovery Center MVP: sueño + recuperación (FCR, HRV, fatiga, estrés, agujas…), score transparente con desglose de componentes, base HRV = media 30d, tendencia 30d (barras+línea). Migración 0003 (unique por día) opcional-recomendada
@@ -39,9 +39,9 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ✅ Health Analytics MVP: analíticas con categoría/parámetro/unidad/rango de referencia, flags fuera-de-rango (contra refs del laboratorio, sin interpretación clínica), evolución por parámetro con banda de rango, registro de PA+FC con histórico
 - ✅ Cuenta del usuario creada y verificada server-side (trigger handle_new_user → perfil automático)
 - ⬜ Performance Intelligence: cruces de datos, informes
-- ⬜ Annual Preparation Planner
+- ✅ Planner anual MVP: fases con CRUD (tipo, fechas, objetivos de macros/peso), timeline anual del año, badge de fase actual
 - ✅ Calculadoras con UI real (6 calculadoras)
-- ⬜ Reports & Statistics + export CSV
+- ✅ Reports & Statistics + export CSV: informes estructurados en 4 niveles (hechos medidos / tendencias / hipótesis / recomendaciones) + huecos de datos, aceptar/rechazar, export CSV con allowlist de 15 tablas y filtro de periodo (BOM UTF-8; catálogo compartido `lib/reports/export-tables.ts`; descarga con `<a>` plano porque `<Link>` prefetch ejecutaría el route handler)
 
 ## FASE 4 — INTELIGENCIA ARTIFICIAL
 - 🔒 Clave de proveedor de IA (Anthropic por defecto)
@@ -65,3 +65,6 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - 2026-12-26: Next 16.5.3 rompe compatibilidad con `export const dynamic` (Cache Components) → eliminado; `middleware.ts` deprecado → migrado a `proxy.ts` (solo refresco de sesión; redirecciones de auth viven en el layout server-side).
 - 2026-12-26: RLS de biblioteca global corregida: solo filas `user_id IS NULL` son visibles para cualquier autenticado (antes filtraría ejercicios personalizados entre usuarios).
 - 2026-12-26: weight_logs con unique(user_id, logged_at) para upsert "un peso por día".
+- 2026-12-26: Reports & Statistics + export CSV completado: catálogo compartido de tablas (`lib/reports/export-tables.ts`) como única fuente de verdad entre route handler y UI; la descarga usa `<a>` plano (docs Next 16.5: `<Link>` trata el href como página → el prefetch ejecutaría el route handler). Bugfix: useMemo condicional en session-logger (regla de hooks de React: crash al iniciar sesión porque cambiaba el nº de hooks entre renders).
+- 2026-12-26: Smoke test en producción: `/reports` sin sesión devuelve HTTP 200 con NEXT_REDIRECT en el stream RSC (Cache Components/PPR postpone), mientras que en dev devuelve 307 real. La auth está impuesta en ambos casos; no confundir el 200 de prod con ruta desprotegida.
+- 2026-12-26: Constructor de rutinas: núcleo puro `lib/training/routine.ts` (groupByDay, nextDayOrder, buildRoutineSnapshot, formatTargets) con 10 tests nuevos (35/35 totales). El snapshot del plan se guarda al iniciar sesión desde rutina (inmutable ante ediciones posteriores). ExercisePicker extraído de session-logger a componente compartido. day_order/order_index se auto-asignan en servidor (no fricción para el atleta).

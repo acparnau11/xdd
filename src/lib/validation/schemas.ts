@@ -146,6 +146,24 @@ export const sessionSetSchema = z.object({
   note: z.string().max(500).optional(),
 });
 
+// --- Rutinas (constructor + planificación por bloques) ---
+export const routineSchema = z.object({
+  name: z.string().min(1).max(120),
+  split_type: z.enum(["ppl", "arnold", "upper_lower", "full_body", "custom"]),
+  phase_id: z.string().uuid().optional().nullable(),
+  note: z.string().max(1000).optional().nullable(),
+});
+
+export const routineExerciseSchema = z.object({
+  routine_id: z.string().uuid(),
+  exercise_id: z.string().uuid(),
+  day_name: z.string().max(60).optional().nullable(),
+  target_sets: z.number().int().min(1).max(50).optional().nullable(),
+  target_reps: z.string().max(20).optional().nullable(),
+  target_rir: z.number().int().min(0).max(10).optional().nullable(),
+  note: z.string().max(500).optional().nullable(),
+});
+
 // --- Salud ---
 export const labResultSchema = z.object({
   tested_at: z.string().date(),
