@@ -3,6 +3,11 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { StatTile } from "@/components/ui/stat";
 import { QuickLogForm, CustomFoodForm, ActivityQuickForms, type FoodOption } from "@/components/nutrition/forms";
+import {
+  RecipeBook,
+  type RecipeBookRecipe,
+  type RecipeBookTemplate,
+} from "@/components/nutrition/recipe-book";
 import { Flame, Egg, Wheat, Droplets, Footprints } from "lucide-react";
 
 export const metadata = { title: "Nutrición" };
@@ -35,7 +40,7 @@ export default async function NutritionPage() {
 
   const today = new Date().toISOString().slice(0, 10);
 
-  const [{ data: logs }, { data: water }, { data: steps }, { data: foods }] =
+  const [{ data: logs }, { data: water }, { data: steps }, { data: foods }, { data: recipesData }, { data: templatesData }] =
     await Promise.all([
       supabase
         .from("nutrition_logs")
@@ -60,6 +65,18 @@ export default async function NutritionPage() {
         .or(`user_id.eq.${user.id},user_id.is.null`)
         .order("name")
         .limit(500),
+      supabase
+        .from("recipes")
+        .select("id, name, note, ingredients, totals_per_100g")
+        .eq("user_id", user.id)
+        .order("name")
+        .limit(200),
+      supabase
+        .from("meal_templates")
+        .select("id, name, note, meals")
+        .eq("user_id", user.id)
+        .order("name")
+        .limit(200),
     ]);
 
   const rows = (logs ?? []) as NutritionRow[];
@@ -89,6 +106,11 @@ export default async function NutritionPage() {
     state_at_100g: (f.state_at_100g as string) ?? null,
     isCustom: f.user_id === user.id,
   }));
+
+  // jsonb ya llega parseado; se tipa sin transformaciones defensivas extras.
+  const recipeRows: RecipeBookRecipe[] = (recipesData ?? []) as RecipeBookRecipe[];
+  const templateRows: RecipeBookTemplate[] = (templatesData ?? []) as RecipeBookTemplate[];
+  const recipeOptions = recipeRows.map((r) => ({ id: r.id, name: r.name }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -135,6 +157,22 @@ export default async function NutritionPage() {
           </CardBody>
         </Card>
       </div>
+
+      {/* Recetas y plantillas */}
+      <Card>
+        <CardHeader
+          title="Recetas y plantillas de comidas"
+          subtitle="Los macros de las recetas se resuelven en servidor desde los alimentos y se cachean por 100 g. Las plantillas registran un día completo en un clic."
+        />
+        <CardBody>
+          <RecipeBook
+            recipes={recipeRows}
+            templates={templateRows}
+            foodOptions={foodOptions}
+            recipeOptions={recipeOptions}
+          />
+        </CardBody>
+      </Card>
 
       {/* Desglose por comida */}
       <Card>

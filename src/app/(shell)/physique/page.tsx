@@ -2,6 +2,8 @@ import { getServerClient } from "@/lib/supabase/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { WeightForm, MeasurementsForm } from "@/components/physique/forms";
+import { PhotoGallery } from "@/components/physique/photo-gallery";
+import type { PhotoRow } from "@/app/(shell)/physique/photo-actions";
 import { WeightChart, type WeightPoint } from "@/components/dashboard/weight-chart";
 import { movingAverage } from "@/lib/calculations/nutrition";
 
@@ -14,7 +16,7 @@ export default async function PhysiquePage() {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const [{ data: weights }, { data: measurements }] = await Promise.all([
+  const [{ data: weights }, { data: measurements }, { data: photos }] = await Promise.all([
     supabase
       .from("weight_logs")
       .select("logged_at, weight_kg, note")
@@ -27,6 +29,12 @@ export default async function PhysiquePage() {
       .eq("user_id", user.id)
       .order("measured_at", { ascending: false })
       .limit(30),
+    supabase
+      .from("photos")
+      .select("id, taken_at, category, storage_path, note")
+      .eq("user_id", user.id)
+      .order("taken_at", { ascending: false })
+      .limit(60),
   ]);
 
   const series = (weights ?? [])
@@ -78,6 +86,16 @@ export default async function PhysiquePage() {
         <CardHeader title="Registrar perímetros" subtitle="Medidas en cm. Rellena solo lo que hayas medido." />
         <CardBody>
           <MeasurementsForm />
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader
+          title="Fotografías de progreso"
+          subtitle="Bucket privado 'photos' (solo tú). Selecciona dos fotos para compararlas lado a lado; las URLs firmadas duran 1 hora."
+        />
+        <CardBody>
+          <PhotoGallery photos={(photos ?? []) as PhotoRow[]} />
         </CardBody>
       </Card>
 

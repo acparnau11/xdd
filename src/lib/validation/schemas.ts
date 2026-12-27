@@ -131,6 +131,39 @@ export const nutritionLogSchema = z.object({
   note: z.string().max(500).optional(),
 });
 
+// --- Recetas y plantillas de comidas ---
+export const recipeIngredientSchema = z.object({
+  food_id: z.string().uuid(),
+  grams: z.number().min(0.1).max(10000),
+});
+
+export const recipeSchema = z.object({
+  name: z.string().min(1).max(120),
+  note: z.string().max(1000).optional(),
+  ingredients: z.array(recipeIngredientSchema).min(1).max(60),
+});
+
+export const mealTemplateItemSchema = z
+  .object({
+    food_id: z.string().uuid().optional(),
+    recipe_id: z.string().uuid().optional(),
+    grams: z.number().min(0.1).max(10000),
+  })
+  .refine((i) => Boolean(i.food_id) !== Boolean(i.recipe_id), {
+    message: "Cada ingrediente debe ser un alimento o una receta",
+  });
+
+export const mealTemplateMealSchema = z.object({
+  meal: z.enum(["breakfast", "mid_morning", "lunch", "snack", "dinner", "late", "other"]),
+  items: z.array(mealTemplateItemSchema).min(1).max(30),
+});
+
+export const mealTemplateSchema = z.object({
+  name: z.string().min(1).max(120),
+  note: z.string().max(1000).optional(),
+  meals: z.array(mealTemplateMealSchema).min(1).max(12),
+});
+
 // --- Entrenamiento ---
 export const sessionSetSchema = z.object({
   exercise_id: z.string().uuid(),

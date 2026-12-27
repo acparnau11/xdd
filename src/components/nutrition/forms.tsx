@@ -23,7 +23,7 @@ export interface FoodOption {
   isCustom: boolean;
 }
 
-function Feedback({ state }: { state: ActionState }) {
+export function Feedback({ state }: { state: ActionState }) {
   if (state.error)
     return (
       <p className="rounded-lg border border-bad/30 bg-bad/10 px-3 py-2 text-xs text-bad" role="alert">
@@ -39,7 +39,7 @@ function Feedback({ state }: { state: ActionState }) {
   return null;
 }
 
-const MEALS = [
+export const MEALS = [
   { value: "breakfast", label: "Desayuno" },
   { value: "mid_morning", label: "Media mañana" },
   { value: "lunch", label: "Comida" },
@@ -154,7 +154,7 @@ export function QuickLogForm({ foods }: { foods: FoodOption[] }) {
 }
 
 /** Botón de envío que refleja el pending de SU formulario vía useFormStatus. */
-function SubmitButton({ label }: { label: string }) {
+export function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" loading={pending} className="w-full">
