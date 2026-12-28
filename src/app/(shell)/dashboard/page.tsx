@@ -152,7 +152,6 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const implemented = item.phase === 1;
             return (
               <Link
                 key={item.href}
@@ -164,9 +163,7 @@ export default async function DashboardPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">{item.label}</p>
-                  <p className="text-[10px] text-dim">
-                    {implemented ? "Activo" : `Fase ${item.phase} · en desarrollo`}
-                  </p>
+                  <p className="text-[10px] text-dim">Activo</p>
                 </div>
               </Link>
             );

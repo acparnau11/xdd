@@ -231,6 +231,38 @@ export const phaseSchema = z.object({
   note: z.string().max(1000).optional(),
 });
 
+// --- Recordatorios (Fase 5) ---
+export const reminderKindSchema = z.enum([
+  "weight",
+  "meal",
+  "training",
+  "hydration",
+  "measurement",
+  "weekly_review",
+  "monthly_report",
+  "goal_alert",
+  "anomaly",
+]);
+export type ReminderKindInput = z.infer<typeof reminderKindSchema>;
+
+/**
+ * Schedule de un recordatorio. Semántica de vencimiento en lib/reminders/schedule.ts:
+ * intervalDays > 1 vence cada N días desde el ancla; si no, vence los `days`
+ * de la semana (vacío = todos). `times` es informativo (HH:MM).
+ */
+export const reminderScheduleSchema = z.object({
+  times: z.array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Hora HH:MM no válida")).max(12).default([]),
+  days: z.array(z.number().int().min(0).max(6)).max(7).default([]),
+  intervalDays: z.number().int().min(1).max(365).nullable().default(null),
+});
+export type ReminderScheduleInput = z.infer<typeof reminderScheduleSchema>;
+
+export const reminderCreateSchema = z.object({
+  kind: reminderKindSchema,
+  schedule: reminderScheduleSchema,
+});
+export type ReminderCreateInput = z.infer<typeof reminderCreateSchema>;
+
 // --- IA (Fase 4) ---
 /** Propósitos de chat válidos (coach general / nutrición / entrenamiento). */
 export const coachPurposeSchema = z.enum(["coach", "diet", "training"]);

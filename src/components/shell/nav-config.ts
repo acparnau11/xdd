@@ -12,6 +12,7 @@ import {
   Calculator,
   BookOpen,
   BarChart3,
+  BellRing,
   Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -39,6 +40,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/intelligence", label: "Inteligencia", icon: BrainCircuit, phase: 3 },
   { href: "/coach", label: "AI Coach", icon: MessageSquareText, phase: 4 },
   { href: "/calculators", label: "Calculadoras", icon: Calculator, phase: 3 },
+  { href: "/reminders", label: "Recordatorios", icon: BellRing, phase: 5 },
   { href: "/reports", label: "Informes", icon: BarChart3, phase: 3 },
   { href: "/settings", label: "Ajustes", icon: Settings, phase: 1 },
 ];
