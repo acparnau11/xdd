@@ -271,6 +271,56 @@ if (session) {
     check(false, "/intelligence insights", String(err?.message ?? err));
   }
 
+  // Fase 4 — Coach Mode: gates del route handler /api/coach/chat
+  const aiKeyConfigured = (env.ANTHROPIC_API_KEY ?? "").length > 0;
+  try {
+    // Sin sesión → 401
+    const noAuth = await fetch(APP + "/api/coach/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "hola", purpose: "coach" }),
+    });
+    check(noAuth.status === 401, `POST /api/coach/chat sin sesión → ${noAuth.status} (esperado 401)`);
+
+    // Body inválido (mensaje vacío): 400 (Zod) si la IA está configurada;
+    // 503 si no lo está (el gate de configuración responde antes que la validación).
+    const badBody = await fetch(APP + "/api/coach/chat", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "", purpose: "coach" }),
+    });
+    const expectBad = aiKeyConfigured ? 400 : 503;
+    check(badBody.status === expectBad, `POST /api/coach/chat mensaje vacío → ${badBody.status} (esperado ${expectBad})`);
+
+    // Con sesión: 503 honesto si la IA no está configurada; 200 (stream) si lo está
+    const chat = await fetch(APP + "/api/coach/chat", {
+      method: "POST",
+      headers: { Cookie: cookie, "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "¿cómo voy?", purpose: "coach" }),
+    });
+    if (!aiKeyConfigured) {
+      const j = await chat.json().catch(() => ({}));
+      check(chat.status === 503 && /ANTHROPIC_API_KEY/.test(j.error ?? ""), `POST /api/coach/chat con IA sin configurar → ${chat.status} 503 honesto`, JSON.stringify(j).slice(0, 120));
+    } else {
+      check(chat.status === 200, `POST /api/coach/chat con IA configurada → ${chat.status}`);
+      if (chat.status === 200) {
+        const text = await chat.text();
+        check(text.length > 0, "respuesta de IA no vacía");
+      }
+    }
+
+    // La página /coach refleja el estado real de la configuración de IA
+    const coachPage = await fetch(APP + "/coach", { headers: { Cookie: cookie } });
+    const coachBody = await coachPage.text();
+    if (aiKeyConfigured) {
+      check(/modelo:/i.test(coachBody), "/coach muestra el modelo activo (IA configurada)");
+    } else {
+      check(/IA no configurada/i.test(coachBody), "/coach muestra el estado honesto 'IA no configurada'");
+    }
+  } catch (err) {
+    check(false, "coach chat gates", String(err?.message ?? err));
+  }
+
   // Storage: subida como el usuario (policy exige ruta {user_id}/)
   try {
     const png = Buffer.from(

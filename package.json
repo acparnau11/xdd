@@ -11,6 +11,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@hookform/resolvers": "^7.0.29",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",

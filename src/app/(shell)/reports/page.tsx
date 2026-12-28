@@ -2,8 +2,9 @@ import { getServerClient } from "@/lib/supabase/server";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { Badge } from "@/components/ui/badge";
-import { GenerateReportForm, AcceptanceButtons } from "@/components/reports/report-forms";
+import { GenerateReportForm, AiWeeklyReviewForm, AcceptanceButtons } from "@/components/reports/report-forms";
 import { ExportCard } from "@/components/reports/export-card";
+import { isAiConfigured } from "@/lib/ai/config";
 import type { ReportContent } from "@/lib/reports/aggregate";
 
 export const metadata = { title: "Informes" };
@@ -49,6 +50,27 @@ export default async function ReportsPage() {
         <CardHeader title="Generar informe" subtitle="Agrega todos los módulos del periodo seleccionado" />
         <CardBody>
           <GenerateReportForm />
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader
+          title="Revisión semanal IA"
+          subtitle={
+            isAiConfigured()
+              ? "Hipótesis, recomendaciones y huecos de datos generados por el modelo sobre los últimos 7 días"
+              : "Requiere configurar la IA en el servidor (AI_PROVIDER, AI_MODEL, ANTHROPIC_API_KEY)"
+          }
+        />
+        <CardBody>
+          {isAiConfigured() ? (
+            <AiWeeklyReviewForm />
+          ) : (
+            <p className="text-xs text-dim">
+              La IA no está configurada: edita <code className="rounded bg-carbon px-1.5 py-0.5 text-bone">.env.local</code>{" "}
+              con las variables de arriba y reinicia el servidor. La app nunca simula una revisión de IA.
+            </p>
+          )}
         </CardBody>
       </Card>
 

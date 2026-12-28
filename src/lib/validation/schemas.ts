@@ -230,3 +230,23 @@ export const phaseSchema = z.object({
   target_fat_g: z.number().int().min(0).max(500).optional().nullable(),
   note: z.string().max(1000).optional(),
 });
+
+// --- IA (Fase 4) ---
+/** Propósitos de chat válidos (coach general / nutrición / entrenamiento). */
+export const coachPurposeSchema = z.enum(["coach", "diet", "training"]);
+export type CoachPurposeInput = z.infer<typeof coachPurposeSchema>;
+
+/** Input del chat del Coach Mode (route handler /api/coach/chat). */
+export const coachChatSchema = z.object({
+  message: z.string().min(1, "El mensaje no puede estar vacío").max(4000, "Mensaje demasiado largo (máx. 4000 caracteres)"),
+  purpose: coachPurposeSchema,
+});
+export type CoachChatInput = z.infer<typeof coachChatSchema>;
+
+/** Esquema de la salida estructurada de la revisión semanal IA. */
+export const weeklyReviewSchema = z.object({
+  hypotheses: z.array(z.string()).describe("Posibles causas, formuladas como hipótesis (nunca como hecho)."),
+  recommendations: z.array(z.string()).describe("Aspectos a revisar / objetivos accionables del siguiente periodo."),
+  data_gaps: z.array(z.string()).describe("Dónde hay datos insuficientes para concluir algo."),
+});
+export type WeeklyReviewOutput = z.infer<typeof weeklyReviewSchema>;

@@ -44,13 +44,13 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - ✅ Reports & Statistics + export CSV: informes estructurados en 4 niveles (hechos medidos / tendencias / hipótesis / recomendaciones) + huecos de datos, aceptar/rechazar, export CSV con allowlist de 15 tablas y filtro de periodo (BOM UTF-8; catálogo compartido `lib/reports/export-tables.ts`; descarga con `<a>` plano porque `<Link>` prefetch ejecutaría el route handler)
 
 ## FASE 4 — INTELIGENCIA ARTIFICIAL
-- 🔒 Clave de proveedor de IA (Anthropic por defecto)
-- ⬜ AI SERVICE multi-proveedor (backend only)
-- ⬜ Contexto deportivo estructurado por consulta
-- ⬜ Coach Mode (chat con datos reales)
-- ⬜ Weekly AI Review con aprobación
-- ⬜ AI Diet Assistant / AI Training Assistant
-- ⬜ AI Safety rules
+- 🔒 Clave de proveedor de IA (Anthropic por defecto) — `ANTHROPIC_API_KEY` VACÍA en .env.local: falta que el usuario la rellene para verificación en vivo (código y tests completos con fetch simulado; gates 401/503 verificados en smoke)
+- ✅ AI SERVICE multi-proveedor (backend only): interfaz neutral `AiProvider` + impl. Anthropic (`lib/ai/provider.ts`) con SDK oficial @anthropic-ai/sdk v1.25 (client.beta.messages; sin temperature/top_p; thinking omitido→adaptive; effort explícito; server-side fallbacks 5.x)
+- ✅ Contexto deportivo estructurado por consulta: núcleo puro `lib/ai/context.ts` (perfil/fase/peso/nutrición/entrenamiento/sueño-recuperación/insights; cada sección declara "sin dato" si falta) + tests
+- ✅ Coach Mode (chat con datos reales): /coach con streaming (route handler /api/coach/chat), persistencia en ai_conversations, uso+tokens+coste en ai_interactions
+- ✅ Weekly AI Review con aprobación: hechos/tendencias deterministas (buildReport) + hipótesis/recomendaciones/huecos de la IA (salida estructurada Zod); se persiste generated_by='ai' y se acepta/rechaza con el flujo existente
+- ✅ AI Diet Assistant / AI Training Assistant: entregados como propósitos del chat de Coach Mode (diet/training, system prompt específico por propósito)
+- ✅ AI Safety rules: núcleo puro `lib/ai/safety.ts` (grounding total, hechos≠hipótesis, frontera médica, sin dopaje/protocolos extremos, español conciso) + tests
 
 ## FASE 5 — OPTIMIZACIÓN
 - ⬜ Automatizaciones y recordatorios
@@ -74,3 +74,4 @@ Leyenda: ✅ completada y funcional · 🚧 en curso · ⬜ pendiente · 🔒 re
 - 2026-12-27: Performance Intelligence MVP: reglas transparentes sin IA (`lib/intelligence/insights.ts`), fecha de hoy inyectada para testabilidad; insights citan números y se guardan contra afirmaciones sin datos. Bug cazado en self-review: la página /intelligence fijaba exercise_id a "" (agruparía todos los ejercicios en analyzeExercises) → corregido a seleccionar la columna real.
 - 2026-12-27: Verificación completa post-recetas/fotos/inteligencia: 67/67 tests (bug real corregido: `round1` de recipes.ts tiraba 7.05→7.0 por error de float; épsilon 1e-9 antes de redondear restaura half-up), lint 0 (fixes: `Date.now()` prohibido en render por react-hooks/purity → `new Date()`; setState síncrono en efecto de photo-gallery → estado derivado en render + Map de URLs firmadas como único state sincrónico), build OK. Seed de alimentos aplicado (64 globales).
 - 2026-12-27: Smoke autenticado sin credenciales del usuario: `scripts/smoke.mjs` crea usuario desechable vía admin API (service role), inyecta la cookie de sesión en el formato real de @supabase/ssr (nombre `sb-<projectRef>-auth-token`, valor `base64-` + base64url(JSON sesión), troceada .0/.1 si >3180 chars), inserta datos de ejemplo vía REST con la RLS del propio usuario, verifica 15 páginas con contenido + /intelligence con insights + storage (upload/delete/ruta ajena 400), y limpia (DELETE usuario → cascade verificado). 19 rutas sin sesión responden sin 5xx.
+- 2026-12-28: Fase 4 IA — SDK oficial @anthropic-ai/sdk v1.25 vía `client.beta.messages` (única superficie con `betas`+`fallbacks`): modelos 5.x llevan `fallbacks:"default"` + beta `server-side-fallback-2026-07-01` (enrutado por categoría de rechazo); sin temperature/top_p/top_k (400), thinking omitido (adaptive), `output_config.effort` explícito (medium chat / high revisión semanal). Salida estructurada con `output_config.format` (zodOutputFormat) + `messages.parse`; refusal → flag en el resultado, nunca texto normal. `AI_MODEL` lo controla el usuario (.env.local: claude-sonnet-5-6). ANTHROPIC_API_KEY vacía → verificación en vivo pendiente; tests del provider con fetch simulado (200/401/429/SSE/stream) cubren el shaping del request. 94/94 tests, lint 0, build OK, SMOKOK (gates del chat: 401 sin sesión, 503 honesto sin configurar, /coach muestra estado real).

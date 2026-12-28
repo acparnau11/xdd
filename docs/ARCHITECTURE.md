@@ -84,7 +84,8 @@ journal, preferences, reminders, audit_events.
 - RLS activo en todas las tablas; política `auth.uid() = user_id`.
 - Claves de Supabase: anon key pública (segura gracias a RLS), service key y
   claves de IA **solo en servidor** (`.env.local`, nunca `NEXT_PUBLIC_`).
-- Llamadas a IA exclusivamente vía route handlers `/api/ai/*`.
+- Llamadas a IA exclusivamente en servidor (route handler `/api/coach/chat`
+  y Server Actions); claves de IA jamás salen del servidor ni del .env.local.
 - Consentimiento explícito para enviar datos sensibles (fotos/analíticas) a
   proveedores de IA; categorías excluyentes del contexto.
 - Datos médicos nunca se diagnosticsan por IA; solo explicación + preguntas
@@ -103,15 +104,31 @@ documentadas con su fuente, y con tests en `src/lib/calculations/__tests__/`:
 
 Ningún cálculo se duplica en la UI: los componentes consumen estas funciones.
 
-## 7. AI SERVICE (FASE 4)
+## 7. AI SERVICE (FASE 4 — implementada 2026-12-28)
 
-- `src/lib/ai/providers.ts`: interfaz `AIProvider` + adaptadores
-  (Anthropic por defecto; abierto a OpenAI/otros).
-- `src/lib/ai/context.ts`: construcción de contexto deportivo estructurado
-  recuperando SOLO los datos necesarios por consulta (SQL dirigido, no "toda la BD").
-- `src/lib/ai/prompts/`: prompts versionados en ficheros, con safety rules
-  (no inventar datos, no diagnosticar, no proponer farmacología).
-- Registro de interacciones + control de gasto en tabla `ai_interactions`.
+- `src/lib/ai/config.ts`: configuración de servidor (AI_PROVIDER, AI_MODEL,
+  ANTHROPIC_API_KEY). `isAiConfigured()` manda: sin configuración la UI lo
+  dice honestamente (nunca se simula IA).
+- `src/lib/ai/provider.ts`: interfaz neutral `AiProvider`
+  (complete/stream/completeStructured) + adaptador Anthropic con el SDK
+  oficial (@anthropic-ai/sdk) vía `client.beta.messages` — única superficie
+  que acepta `betas`+`fallbacks`. Modelos 5.x llevan server-side fallbacks
+  (`fallbacks:"default"` + beta `server-side-fallback-2026-07-01`); sin
+  temperature/top_p/top_k; thinking omitido (adaptive); effort explícito
+  (medium chat / high revisión); `stop_reason:"refusal"` → flag, nunca texto.
+- `src/lib/ai/context.ts`: `buildSportContext` puro y determinista — contexto
+  estructurado de datos reales (perfil/fase/peso/nutrición/entrenamiento/sueño/
+  recuperación/insights); SQL dirigido en el call site (no "toda la BD"); toda
+  sección sin datos declara "sin dato".
+- `src/lib/ai/safety.ts`: prompts de sistema puros (rol + reglas inquebrantables
+  + foco por propósito: coach/diet/training/weekly_review). Grounding total,
+  hechos≠hipótesis, frontera médica, sin dopaje ni protocolos extremos.
+- Persistencia: chat en `ai_conversations`; propósito/modelo/tokens/coste
+  estimado en `ai_interactions` (purpose coach/diet/training/weekly_review).
+- Superficies: chat streaming `POST /api/coach/chat` (route handler);
+  revisión semanal vía Server Action con salida estructurada Zod
+  (`weeklyReviewSchema`); hechos/tendencias del informe SIEMPRE deterministas
+  (`buildReport`) — la IA solo aporta hipótesis/recomendaciones/huecos.
 
 ## 8. Flujo de trabajo
 

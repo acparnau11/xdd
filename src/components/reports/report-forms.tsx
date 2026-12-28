@@ -1,10 +1,10 @@
 "use client";
 
 import { useFormState, useFormStatus } from "react-dom";
-import { generateReportAction, setReportAcceptance, type ActionState } from "@/app/(shell)/reports/actions";
+import { generateReportAction, generateWeeklyAiReviewAction, setReportAcceptance, type ActionState } from "@/app/(shell)/reports/actions";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/input";
-import { CheckCircle2, ThumbsDown, ThumbsUp } from "lucide-react";
+import { CheckCircle2, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
 
 const today = new Date().toISOString().slice(0, 10);
 
@@ -52,6 +52,40 @@ export function GenerateReportForm() {
             Generar informe
           </Button>
         </div>
+      </div>
+      {state.error && (
+        <p className="rounded-lg border border-bad/30 bg-bad/10 px-3 py-2 text-xs text-bad" role="alert">
+          {state.error}
+        </p>
+      )}
+      {state.ok && (
+        <p className="flex items-center gap-2 rounded-lg border border-ok/30 bg-ok/10 px-3 py-2 text-xs text-ok" role="status">
+          <CheckCircle2 className="size-4" aria-hidden /> {state.ok}
+        </p>
+      )}
+    </form>
+  );
+}
+
+/**
+ * Revisión semanal con IA (Fase 4): hechos/tendencias deterministas +
+ * hipótesis/recomendaciones/huecos generados por el modelo (salida estructurada).
+ * El informe resultante queda pendiente de aceptación del atleta.
+ */
+export function AiWeeklyReviewForm() {
+  const [state, action] = useFormState<ActionState, FormData>(generateWeeklyAiReviewAction, {});
+  const { pending } = useFormStatus();
+
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" variant="secondary" loading={pending}>
+          <Sparkles className="size-4" aria-hidden /> Generar revisión semanal IA
+        </Button>
+        <p className="text-xs text-dim">
+          Últimos 7 días. Los hechos medidos son deterministas; la IA solo aporta
+          hipótesis, recomendaciones y huecos de datos.
+        </p>
       </div>
       {state.error && (
         <p className="rounded-lg border border-bad/30 bg-bad/10 px-3 py-2 text-xs text-bad" role="alert">
