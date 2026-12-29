@@ -30,8 +30,8 @@ const TYPE_LABELS: Record<string, string> = {
   other: "Otro",
 };
 
-const TYPE_TONES: Record<string, "gold" | "ok" | "warn" | "info" | "neutral" | "bad"> = {
-  bulking: "gold",
+const TYPE_TONES: Record<string, "accent" | "ok" | "warn" | "info" | "neutral" | "bad"> = {
+  bulking: "accent",
   cutting: "info",
   maintenance: "ok",
   comp_prep: "bad",
@@ -113,7 +113,7 @@ export default async function PlannerPage() {
                           <div
                             key={m}
                             className={`h-6 rounded-sm ${
-                              m >= startM && m <= endM ? "bg-gold/60" : "bg-steel/40"
+                              m >= startM && m <= endM ? "bg-accent/60" : "bg-steel/40"
                             }`}
                             title={m >= startM && m <= endM ? p.name : undefined}
                           />
@@ -145,12 +145,12 @@ export default async function PlannerPage() {
               const isCurrent =
                 currentPhase?.id === p.id;
               return (
-                <Card key={p.id} className={isCurrent ? "border-gold/40" : undefined}>
+                <Card key={p.id} className={isCurrent ? "border-accent/40" : undefined}>
                   <CardHeader
                     title={
                       <span className="flex items-center gap-2">
                         {p.name}
-                        {isCurrent && <Badge tone="gold">actual</Badge>}
+                        {isCurrent && <Badge tone="accent">actual</Badge>}
                       </span>
                     }
                     subtitle={
@@ -168,7 +168,7 @@ export default async function PlannerPage() {
                   />
                   <CardBody>
                     <details>
-                      <summary className="cursor-pointer text-xs text-gold underline underline-offset-4">
+                      <summary className="cursor-pointer text-xs text-accent underline underline-offset-4">
                         Editar fase
                       </summary>
                       <div className="mt-3">
@@ -190,7 +190,7 @@ export default async function PlannerPage() {
           title="Nueva fase"
           subtitle={
             <span className="flex items-center gap-1">
-              <CalendarRange className="size-3.5 text-gold-dim" aria-hidden /> Sin competición asumida: tú defines el plan
+              <CalendarRange className="size-3.5 text-accent-dim" aria-hidden /> Sin competición asumida: tú defines el plan
             </span>
           }
         />

@@ -40,7 +40,7 @@ export function ExercisePicker({
             onChange(null);
             setQuery("");
           }}
-          className="flex w-full items-center justify-between gap-2 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2.5 text-left text-sm"
+          className="flex w-full items-center justify-between gap-2 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2.5 text-left text-sm"
           title="Cambiar ejercicio"
         >
           <span className="truncate font-medium">
@@ -56,7 +56,7 @@ export function ExercisePicker({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar ejercicio…"
-            className="h-11 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+            className="h-11 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
             aria-label="Buscar ejercicio"
           />
           {query.trim() !== "" && (

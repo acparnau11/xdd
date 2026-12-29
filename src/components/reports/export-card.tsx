@@ -29,7 +29,7 @@ export function ExportCard() {
   }, [table, from, to, spec?.dateColumn]);
 
   const dateInputClass =
-    "h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none disabled:opacity-50";
+    "h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none disabled:opacity-50";
 
   return (
     <Card>
@@ -70,7 +70,7 @@ export function ExportCard() {
             {/* <a> plano a propósito: los route handlers no son páginas y <Link> prefetch ejecutaría el handler */}
             <a
               href={href}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gold px-4 text-sm font-semibold text-void transition-all hover:bg-gold-bright active:scale-[0.98]"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent transition-all hover:bg-accent-bright active:scale-[0.98]"
             >
               <Download className="size-4" aria-hidden /> Descargar CSV
             </a>

@@ -85,7 +85,7 @@ export default async function TrainingAnalysisPage() {
         </div>
         <Link
           href="/training"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-graphite/80 px-3 py-2 text-xs font-medium text-ash transition-colors hover:border-gold/40 hover:text-gold"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-graphite/80 px-3 py-2 text-xs font-medium text-ash transition-colors hover:border-accent/40 hover:text-accent"
         >
           <ArrowLeft className="size-3.5" aria-hidden />
           Training Center
@@ -99,7 +99,7 @@ export default async function TrainingAnalysisPage() {
           action={
             <Link
               href="/training"
-              className="text-xs font-medium text-gold underline underline-offset-4 hover:text-gold-bright"
+              className="text-xs font-medium text-accent underline underline-offset-4 hover:text-accent-bright"
             >
               Ir a Training Center
             </Link>

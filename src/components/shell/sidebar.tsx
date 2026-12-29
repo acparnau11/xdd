@@ -27,16 +27,16 @@ function NavLinks({
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
+              "flex items-center gap-3 rounded-md border-l-2 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors",
               active
-                ? "bg-gold/10 font-medium text-gold"
-                : "text-ash hover:bg-steel/60 hover:text-bone",
+                ? "border-accent bg-accent/10 text-accent"
+                : "border-transparent text-ash hover:bg-steel/60 hover:text-bone",
             )}
           >
-            <Icon className="size-[18px] shrink-0" aria-hidden />
+            <Icon className="size-4 shrink-0" aria-hidden />
             <span className="truncate">{item.label}</span>
             {item.phase > 1 && (
-              <span className="ml-auto rounded bg-steel px-1.5 py-0.5 text-[10px] text-dim">
+              <span className="ml-auto rounded-[3px] bg-steel px-1.5 py-0.5 text-[9px] tracking-normal text-dim">
                 F{item.phase}
               </span>
             )}
@@ -44,6 +44,19 @@ function NavLinks({
         );
       })}
     </nav>
+  );
+}
+
+function Wordmark() {
+  return (
+    <div className="min-w-0">
+      <p className="truncate font-display text-base font-extrabold tracking-tight uppercase">
+        BP OS
+      </p>
+      <p className="text-[9px] font-semibold tracking-[0.35em] text-accent uppercase">
+        2027
+      </p>
+    </div>
   );
 }
 
@@ -58,15 +71,15 @@ export function Sidebar() {
       {/* Sidebar escritorio */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-edge bg-carbon/95 lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-edge/60 px-4">
-          <div className="flex size-8 items-center justify-center rounded-lg border border-gold/30 bg-gold/10">
-            <Dumbbell className="size-4 text-gold" aria-hidden />
+          <div className="flex size-8 items-center justify-center rounded-md border border-accent/30 bg-accent/10">
+            <Dumbbell className="size-4 text-accent" aria-hidden />
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold tracking-tight">BP OS</p>
-            <p className="text-[10px] tracking-widest text-gold uppercase">2027</p>
-          </div>
+          <Wordmark />
         </div>
         <div className="flex-1 overflow-y-auto p-3">
+          <p className="px-3 pt-1 pb-2 text-[9px] font-semibold tracking-[0.3em] text-dim uppercase">
+            Módulos
+          </p>
           <NavLinks pathname={pathname} />
         </div>
       </aside>
@@ -76,13 +89,11 @@ export function Sidebar() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Abrir menú"
-          className="flex size-10 items-center justify-center rounded-lg text-ash hover:bg-steel/60 hover:text-bone"
+          className="flex size-10 items-center justify-center rounded-md text-ash hover:bg-steel/60 hover:text-bone"
         >
           <Menu className="size-5" aria-hidden />
         </button>
-        <p className="text-sm font-semibold tracking-tight">
-          BP OS <span className="text-gold">2027</span>
-        </p>
+        <Wordmark />
       </header>
 
       {/* Drawer móvil */}
@@ -95,13 +106,11 @@ export function Sidebar() {
           />
           <div className="animate-rise absolute inset-y-0 left-0 flex w-72 flex-col border-r border-edge bg-carbon">
             <div className="flex h-14 items-center justify-between border-b border-edge/60 px-4">
-              <p className="text-sm font-semibold">
-                BP OS <span className="text-gold">2027</span>
-              </p>
+              <Wordmark />
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar menú"
-                className="flex size-9 items-center justify-center rounded-lg text-ash hover:bg-steel/60"
+                className="flex size-9 items-center justify-center rounded-md text-ash hover:bg-steel/60"
               >
                 <X className="size-5" aria-hidden />
               </button>
@@ -129,8 +138,8 @@ export function Sidebar() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px]",
-                active ? "text-gold" : "text-ash",
+                "flex flex-1 flex-col items-center gap-0.5 py-2 text-[9px] font-semibold uppercase tracking-wider",
+                active ? "text-accent" : "text-ash",
               )}
             >
               <Icon className="size-5" aria-hidden />

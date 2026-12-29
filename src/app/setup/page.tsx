@@ -22,7 +22,7 @@ export default function SetupPage() {
       </header>
 
       <section className="rounded-xl border border-edge bg-graphite/70 p-5">
-        <h2 className="text-sm font-semibold text-gold">Variables faltantes</h2>
+        <h2 className="text-sm font-semibold text-accent">Variables faltantes</h2>
         {missing.length === 0 ? (
           <p className="mt-2 text-xs text-ok">Todas configuradas. Reinicia el servidor de desarrollo.</p>
         ) : (
@@ -39,7 +39,7 @@ export default function SetupPage() {
         <ol className="list-decimal space-y-2 pl-5">
           <li>
             Crea un proyecto gratuito en{" "}
-            <a href="https://supabase.com" className="text-gold underline underline-offset-4" target="_blank" rel="noreferrer">
+            <a href="https://supabase.com" className="text-accent underline underline-offset-4" target="_blank" rel="noreferrer">
               supabase.com
             </a>{" "}
             (región eu-central si prefieres datos en la UE).

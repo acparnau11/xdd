@@ -141,7 +141,7 @@ export default async function JournalPage({
               name="q"
               defaultValue={query}
               placeholder="Buscar en el diario…"
-              className="h-10 w-56 rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+              className="h-10 w-56 rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
               aria-label="Buscar en el diario"
             />
           </div>
@@ -158,8 +158,8 @@ export default async function JournalPage({
               <ul className="flex flex-col gap-2">
                 {searchResults.map((r) => (
                   <li key={r.entry_date}>
-                    <a href={`/journal?date=${r.entry_date}`} className="block rounded-lg border border-edge bg-carbon/60 p-3 hover:border-gold-dim">
-                      <p className="text-xs font-medium text-gold">{r.entry_date}</p>
+                    <a href={`/journal?date=${r.entry_date}`} className="block rounded-lg border border-edge bg-carbon/60 p-3 hover:border-accent-dim">
+                      <p className="text-xs font-medium text-accent">{r.entry_date}</p>
                       <p className="mt-1 line-clamp-2 text-xs text-ash">{r.content}</p>
                     </a>
                   </li>

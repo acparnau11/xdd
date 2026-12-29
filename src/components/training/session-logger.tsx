@@ -91,7 +91,7 @@ export function SessionLogger({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <Badge tone="gold">
+        <Badge tone="accent">
           <Dumbbell className="size-3" aria-hidden /> Sesión en curso · {sets.length} series
         </Badge>
         <form action={finishAction}>
@@ -103,7 +103,7 @@ export function SessionLogger({
       {/* Plan de la sesión (solo si se inició desde una rutina) */}
       {plan && plan.length > 0 && (
         <details className="rounded-lg border border-edge bg-carbon/60 px-3 py-2">
-          <summary className="cursor-pointer text-xs text-gold">
+          <summary className="cursor-pointer text-xs text-accent">
             Plan de la sesión · {plan.length} ejercicios
           </summary>
           <div className="mt-2 flex flex-col gap-2">
@@ -136,7 +136,7 @@ export function SessionLogger({
           <QuickNum label="Peso (kg)" value={weight} onChange={setWeight} />
           <QuickNum label="Reps" value={reps} onChange={setReps} />
           <label className="flex items-center gap-2 self-end rounded-lg border border-edge bg-carbon px-3 py-2.5 text-xs text-ash">
-            <input type="checkbox" name="is_warmup" value="on" className="accent-gold" />
+            <input type="checkbox" name="is_warmup" value="on" className="accent-accent" />
             Calentamiento
           </label>
           <SubmitButton label={`Serie ${nextSetNumber}`} icon={<Plus className="size-4" aria-hidden />} disabled={!selectedExercise} />
@@ -202,7 +202,7 @@ function QuickNum({
         inputMode="decimal"
         type="number"
         step="0.01"
-        className="h-11 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+        className="h-11 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
       />
     </label>
   );

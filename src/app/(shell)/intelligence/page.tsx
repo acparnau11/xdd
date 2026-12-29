@@ -188,7 +188,7 @@ export default async function IntelligencePage() {
               </div>
               <div className="ml-auto flex flex-wrap gap-2">
                 {activePhase.target_weight_kg != null && (
-                  <Badge tone="gold">Objetivo peso: {activePhase.target_weight_kg} kg</Badge>
+                  <Badge tone="accent">Objetivo peso: {activePhase.target_weight_kg} kg</Badge>
                 )}
                 {activePhase.target_kcal != null && (
                   <Badge tone="neutral">Objetivo kcal: {activePhase.target_kcal}</Badge>

@@ -69,15 +69,15 @@ export function JournalCalendar({
               className={cn(
                 "relative flex aspect-square items-center justify-center rounded-lg text-sm transition-colors",
                 date === selectedDate
-                  ? "bg-gold font-semibold text-void"
+                  ? "bg-accent font-semibold text-on-accent"
                   : "hover:bg-steel/60",
-                date === todayStr && date !== selectedDate && "ring-1 ring-gold-dim",
+                date === todayStr && date !== selectedDate && "ring-1 ring-accent-dim",
               )}
               aria-current={date === selectedDate ? "date" : undefined}
             >
               <span className="tabular">{Number(date.slice(8, 10))}</span>
               {marked.has(date) && date !== selectedDate && (
-                <span className="absolute bottom-1 size-1 rounded-full bg-gold" aria-hidden />
+                <span className="absolute bottom-1 size-1 rounded-full bg-accent" aria-hidden />
               )}
             </Link>
           ),

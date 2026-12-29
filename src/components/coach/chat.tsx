@@ -124,7 +124,7 @@ export function CoachChat({ initialMessages }: { initialMessages: { role: string
             disabled={pending}
             className={`rounded-full border px-3 py-1 text-[11px] font-medium tracking-wide uppercase transition-colors ${
               purpose === p.value
-                ? "border-gold-dim/60 bg-gold/10 text-bone"
+                ? "border-accent-dim/60 bg-accent/10 text-bone"
                 : "border-edge bg-carbon text-ash hover:text-bone"
             }`}
             aria-pressed={purpose === p.value}
@@ -158,7 +158,7 @@ export function CoachChat({ initialMessages }: { initialMessages: { role: string
             key={m.id}
             className={`max-w-[85%] whitespace-pre-wrap rounded-2xl border px-3 py-2 text-xs leading-relaxed ${
               m.role === "user"
-                ? "self-end border-gold-dim/30 bg-gold/10 text-bone"
+                ? "self-end border-accent-dim/30 bg-accent/10 text-bone"
                 : "self-start border-edge bg-carbon text-ash"
             }`}
           >
@@ -188,7 +188,7 @@ export function CoachChat({ initialMessages }: { initialMessages: { role: string
           rows={2}
           maxLength={4000}
           disabled={pending}
-          className="min-h-[52px] flex-1 resize-y rounded-lg border border-edge bg-carbon px-3 py-2 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none disabled:opacity-60"
+          className="min-h-[52px] flex-1 resize-y rounded-lg border border-edge bg-carbon px-3 py-2 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none disabled:opacity-60"
         />
         <Button type="submit" loading={pending} disabled={pending || input.trim().length === 0}>
           <Send className="size-4" aria-hidden /> Enviar

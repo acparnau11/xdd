@@ -46,14 +46,14 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseFull[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar ejercicio…"
-            className="h-10 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+            className="h-10 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
             aria-label="Buscar ejercicio"
           />
         </div>
         <select
           value={muscle}
           onChange={(e) => setMuscle(e.target.value)}
-          className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+          className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
           aria-label="Filtrar por grupo muscular"
         >
           <option value="">Todos los grupos</option>
@@ -72,7 +72,7 @@ export function ExerciseLibrary({ exercises }: { exercises: ExerciseFull[] }) {
           <li key={e.id} className="rounded-lg border border-edge bg-carbon/60 p-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-medium">{e.name}</span>
-              <Badge tone="gold">{e.primary_muscle}</Badge>
+              <Badge tone="accent">{e.primary_muscle}</Badge>
               {e.equipment && <Badge>{e.equipment}</Badge>}
               {e.movement_type && <Badge>{e.movement_type}</Badge>}
             </div>

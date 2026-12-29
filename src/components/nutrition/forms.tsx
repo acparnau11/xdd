@@ -91,7 +91,7 @@ export function QuickLogForm({ foods }: { foods: FoodOption[] }) {
             setSelectedId(null);
           }}
           placeholder="Buscar alimento (nombre o marca)…"
-          className="h-10 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+          className="h-10 w-full rounded-lg border border-edge bg-carbon pr-3 pl-9 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
           aria-label="Buscar alimento"
         />
         {search.trim() !== "" && !selectedId && (
@@ -124,8 +124,8 @@ export function QuickLogForm({ foods }: { foods: FoodOption[] }) {
       </div>
 
       {selected && (
-        <div className="flex items-center gap-2 rounded-lg border border-gold/25 bg-gold/5 px-3 py-2">
-          <Badge tone="gold">{selected.name}</Badge>
+        <div className="flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/5 px-3 py-2">
+          <Badge tone="accent">{selected.name}</Badge>
           {selected.brand && <span className="text-xs text-ash">{selected.brand}</span>}
           <span className="ml-auto text-[11px] text-dim">
             {selected.per_100g.kcal ?? 0} kcal/100g
@@ -218,7 +218,7 @@ export function ActivityQuickForms() {
     <div className="grid gap-4 sm:grid-cols-2">
       <form action={stepsAction} className="flex flex-col gap-3 rounded-lg border border-edge bg-carbon/60 p-3">
         <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-ash uppercase">
-          <Footprints className="size-4 text-gold-dim" aria-hidden /> Pasos de hoy
+          <Footprints className="size-4 text-accent-dim" aria-hidden /> Pasos de hoy
         </p>
         <div className="flex gap-2">
           <input type="hidden" name="step_date" value={new Date().toISOString().slice(0, 10)} />

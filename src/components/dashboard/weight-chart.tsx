@@ -1,4 +1,5 @@
 "use client";
+import { CHART } from "@/lib/chart-theme";
 
 import {
   Area,
@@ -25,20 +26,20 @@ export function WeightChart({ data }: { data: WeightPoint[] }) {
         <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
           <defs>
             <linearGradient id="weightFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#d4af37" stopOpacity={0.25} />
-              <stop offset="100%" stopColor="#d4af37" stopOpacity={0} />
+              <stop offset="0%" stopColor={CHART.accent} stopOpacity={0.25} />
+              <stop offset="100%" stopColor={CHART.accent} stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#2a2e3a" strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke={CHART.grid} strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fill: "#8f95a3", fontSize: 11 }}
+            tick={{ fill: CHART.tick, fontSize: 11 }}
             tickLine={false}
-            axisLine={{ stroke: "#2a2e3a" }}
+            axisLine={{ stroke: CHART.grid }}
             minTickGap={24}
           />
           <YAxis
-            tick={{ fill: "#8f95a3", fontSize: 11 }}
+            tick={{ fill: CHART.tick, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             domain={["dataMin - 1", "dataMax + 1"]}
@@ -47,12 +48,12 @@ export function WeightChart({ data }: { data: WeightPoint[] }) {
           />
           <Tooltip
             contentStyle={{
-              background: "#14161c",
-              border: "1px solid #2a2e3a",
+              background: CHART.tooltipBg,
+              border: `1px solid ${CHART.tooltipBorder}`,
               borderRadius: 8,
               fontSize: 12,
             }}
-            labelStyle={{ color: "#8f95a3" }}
+            labelStyle={{ color: CHART.tick }}
             formatter={(value, name) => [
               typeof value === "number" ? value.toFixed(2) + " kg" : String(value ?? ""),
               name === "weight" ? "Peso" : "Media 7d",
@@ -61,7 +62,7 @@ export function WeightChart({ data }: { data: WeightPoint[] }) {
           <Area
             type="monotone"
             dataKey="weight"
-            stroke="#d4af37"
+            stroke={CHART.accent}
             strokeWidth={1.5}
             fill="url(#weightFill)"
             dot={false}
@@ -69,7 +70,7 @@ export function WeightChart({ data }: { data: WeightPoint[] }) {
           <Area
             type="monotone"
             dataKey="ma7"
-            stroke="#60a5fa"
+            stroke={CHART.info}
             strokeWidth={1.5}
             strokeDasharray="4 4"
             fill="none"

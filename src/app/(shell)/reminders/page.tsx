@@ -61,18 +61,18 @@ export default async function RemindersPage() {
       </header>
 
       {dueToday.length > 0 && (
-        <Card className="border-gold/30">
+        <Card className="border-accent/30">
           <CardHeader
             title={
               <span className="flex items-center gap-2">
-                <BellRing className="size-4 text-gold" aria-hidden /> Toca hoy ({dueToday.length})
+                <BellRing className="size-4 text-accent" aria-hidden /> Toca hoy ({dueToday.length})
               </span>
             }
             subtitle={now.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" })}
           />
           <CardBody className="flex flex-wrap gap-2">
             {dueToday.map((r) => (
-              <Badge key={r.id} tone="gold">
+              <Badge key={r.id} tone="accent">
                 {KIND_LABELS[r.kind as ReminderKind] ?? r.kind}
               </Badge>
             ))}
@@ -110,7 +110,7 @@ export default async function RemindersPage() {
                     <div className="min-w-0">
                       <p className="flex items-center gap-2 text-sm font-medium">
                         {KIND_LABELS[r.kind as ReminderKind] ?? r.kind}
-                        {isDue && <Badge tone="gold">hoy</Badge>}
+                        {isDue && <Badge tone="accent">hoy</Badge>}
                         {!r.enabled && <Badge tone="neutral">pausado</Badge>}
                       </p>
                       <p className="text-xs text-ash">

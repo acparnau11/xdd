@@ -127,7 +127,7 @@ export default async function HealthPage({
                 <Link
                   key={param}
                   href={`/health?param=${encodeURIComponent(param)}`}
-                  className="rounded-lg border border-edge bg-carbon/60 p-3 transition-colors hover:border-gold-dim"
+                  className="rounded-lg border border-edge bg-carbon/60 p-3 transition-colors hover:border-accent-dim"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-sm font-medium">{param}</p>
@@ -158,7 +158,7 @@ export default async function HealthPage({
             title={`Evolución: ${selected.row.parameter}`}
             subtitle={selected.history.length > 1 ? `${selected.history.length} mediciones · banda verde = rango de referencia` : "Necesitas más de una medición para ver tendencia"}
             action={
-              <Link href="/health" className="text-xs text-gold underline underline-offset-4">
+              <Link href="/health" className="text-xs text-accent underline underline-offset-4">
                 limpiar
               </Link>
             }

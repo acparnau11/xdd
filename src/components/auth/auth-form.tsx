@@ -37,7 +37,7 @@ function SetupNotice() {
       </p>
       <Link
         href="/setup"
-        className="text-xs text-gold underline underline-offset-4"
+        className="text-xs text-accent underline underline-offset-4"
       >
         Ver instrucciones completas
       </Link>
@@ -48,12 +48,12 @@ function SetupNotice() {
 function AuthHeader({ subtitle }: { subtitle: string }) {
   return (
     <header className="flex flex-col items-center gap-2 text-center">
-      <div className="flex size-12 items-center justify-center rounded-xl border border-gold/30 bg-gold/10">
-        <Dumbbell className="size-6 text-gold" aria-hidden />
+      <div className="flex size-12 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
+        <Dumbbell className="size-6 text-accent" aria-hidden />
       </div>
-      <h1 className="text-lg font-semibold tracking-tight">
+      <h1 className="font-display text-xl font-extrabold tracking-tight uppercase">
         BODYBUILDING PERFORMANCE OS
-        <span className="ml-1.5 rounded bg-gold/15 px-1.5 py-0.5 text-[11px] font-bold text-gold">
+        <span className="ml-1.5 rounded-[3px] bg-accent/15 px-1.5 py-0.5 text-[11px] font-bold text-accent">
           2027
         </span>
       </h1>
@@ -126,7 +126,7 @@ export function LoginForm() {
         ¿Sin cuenta?{" "}
         <Link
           href="/signup"
-          className="text-gold underline underline-offset-4 hover:text-gold-bright"
+          className="text-accent underline underline-offset-4 hover:text-accent-bright"
         >
           Regístrate
         </Link>
@@ -234,7 +234,7 @@ export function SignupForm() {
         ¿Ya tienes cuenta?{" "}
         <Link
           href="/login"
-          className="text-gold underline underline-offset-4 hover:text-gold-bright"
+          className="text-accent underline underline-offset-4 hover:text-accent-bright"
         >
           Inicia sesión
         </Link>

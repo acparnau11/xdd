@@ -34,7 +34,7 @@ export function GenerateReportForm() {
             name="start"
             defaultValue={firstDayOfMonth()}
             required
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
           />
         </label>
         <label className="flex flex-col gap-1.5">
@@ -44,7 +44,7 @@ export function GenerateReportForm() {
             name="end"
             defaultValue={today}
             required
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
           />
         </label>
         <div className="flex items-end">

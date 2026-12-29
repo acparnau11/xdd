@@ -53,7 +53,7 @@ export function ErrorState({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="text-xs text-gold underline underline-offset-4 hover:text-gold-bright"
+          className="text-xs text-accent underline underline-offset-4 hover:text-accent-bright"
         >
           Reintentar
         </button>

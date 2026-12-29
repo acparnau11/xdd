@@ -186,7 +186,7 @@ function RoutineCard({
           <span className="flex flex-wrap items-center gap-2">
             {routine.name}
             {routine.split_type && (
-              <Badge tone="gold">{SPLIT_LABELS[routine.split_type] ?? routine.split_type}</Badge>
+              <Badge tone="accent">{SPLIT_LABELS[routine.split_type] ?? routine.split_type}</Badge>
             )}
             {routine.phase_name && <Badge tone="info">{routine.phase_name}</Badge>}
           </span>
@@ -267,7 +267,7 @@ function RoutineCard({
             />
           </form>
           <details className="min-w-0 flex-1">
-            <summary className="cursor-pointer text-xs text-gold underline underline-offset-4">
+            <summary className="cursor-pointer text-xs text-accent underline underline-offset-4">
               Añadir ejercicio
             </summary>
             <div className="mt-3">
@@ -275,7 +275,7 @@ function RoutineCard({
             </div>
           </details>
           <details>
-            <summary className="cursor-pointer text-xs text-gold underline underline-offset-4">
+            <summary className="cursor-pointer text-xs text-accent underline underline-offset-4">
               Editar rutina
             </summary>
             <div className="mt-3">

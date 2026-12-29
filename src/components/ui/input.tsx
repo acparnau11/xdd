@@ -6,7 +6,7 @@ import { useId } from "react";
 
 const baseField =
   "w-full rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim " +
-  "transition-colors focus:border-gold-dim focus:outline-none disabled:opacity-50";
+  "transition-colors focus:border-accent focus:outline-none disabled:opacity-50";
 
 interface FieldWrap {
   label?: string;

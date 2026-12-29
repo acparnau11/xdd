@@ -44,7 +44,7 @@ export function CreateReminderForm() {
             min={2}
             max={365}
             placeholder="Ej.: 2"
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
           />
         </label>
       </div>
@@ -57,9 +57,9 @@ export function CreateReminderForm() {
           {DAY_LABELS.map((label, i) => (
             <label
               key={label}
-              className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-edge bg-carbon px-2.5 py-1.5 text-xs text-ash transition-colors hover:border-gold-dim has-checked:border-gold-dim has-checked:text-gold"
+              className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-edge bg-carbon px-2.5 py-1.5 text-xs text-ash transition-colors hover:border-accent-dim has-checked:border-accent-dim has-checked:text-accent"
             >
-              <input type="checkbox" name="days" value={i} className="accent-gold" />
+              <input type="checkbox" name="days" value={i} className="accent-accent" />
               {label}
             </label>
           ))}
@@ -74,7 +74,7 @@ export function CreateReminderForm() {
           type="text"
           name="times"
           placeholder="Ej.: 08:00, 20:00"
-          className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+          className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
         />
       </label>
 

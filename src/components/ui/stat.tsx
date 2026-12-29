@@ -27,18 +27,20 @@ export function StatTile({
   return (
     <div
       className={cn(
-        "rounded-xl border border-edge bg-graphite/70 p-4 transition-colors hover:border-edge/80",
+        "rounded-xl border border-edge bg-carbon p-4 transition-colors hover:border-accent/40",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium tracking-wider text-ash uppercase">
+        <span className="text-[10px] font-semibold tracking-[0.2em] text-ash uppercase">
           {label}
         </span>
         {icon && <span className="text-dim">{icon}</span>}
       </div>
       <div className="mt-2 flex items-baseline gap-1.5">
-        <span className="tabular text-2xl font-semibold text-bone">{value}</span>
+        <span className="tabular font-display text-4xl font-bold tracking-tight text-bone">
+          {value}
+        </span>
         {unit && <span className="text-xs text-ash">{unit}</span>}
       </div>
       {hasDelta && (

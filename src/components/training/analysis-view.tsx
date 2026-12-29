@@ -1,4 +1,5 @@
 "use client";
+import { CHART } from "@/lib/chart-theme";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -72,10 +73,10 @@ function PrTable({
                 }}
                 className={cn(
                   "cursor-pointer border-b border-edge/40 transition-colors last:border-0 hover:bg-steel/40 focus-visible:bg-steel/40 focus-visible:outline-none",
-                  selected && "bg-gold/5",
+                  selected && "bg-accent/5",
                 )}
               >
-                <td className={cn("px-2 py-2 font-medium", selected ? "text-gold" : "text-bone")}>
+                <td className={cn("px-2 py-2 font-medium", selected ? "text-accent" : "text-bone")}>
                   {e.name}
                 </td>
                 <td className="px-2 py-2 text-xs text-ash">{e.muscle || "—"}</td>
@@ -142,17 +143,17 @@ function ProgressionChart({ exercise }: { exercise: ExerciseProgress }) {
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
-              <CartesianGrid stroke="#2a2e3a" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke={CHART.grid} strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="date"
-                tick={{ fill: "#8f95a3", fontSize: 10 }}
+                tick={{ fill: CHART.tick, fontSize: 10 }}
                 tickLine={false}
-                axisLine={{ stroke: "#2a2e3a" }}
+                axisLine={{ stroke: CHART.grid }}
                 minTickGap={24}
                 tickFormatter={(v: string) => v.slice(5)}
               />
               <YAxis
-                tick={{ fill: "#8f95a3", fontSize: 10 }}
+                tick={{ fill: CHART.tick, fontSize: 10 }}
                 tickLine={false}
                 axisLine={false}
                 width={44}
@@ -160,19 +161,19 @@ function ProgressionChart({ exercise }: { exercise: ExerciseProgress }) {
               />
               <Tooltip
                 contentStyle={{
-                  background: "#14161c",
-                  border: "1px solid #2a2e3a",
+                  background: CHART.tooltipBg,
+                  border: `1px solid ${CHART.tooltipBorder}`,
                   borderRadius: 8,
                   fontSize: 12,
                 }}
-                labelStyle={{ color: "#8f95a3" }}
+                labelStyle={{ color: CHART.tick }}
                 formatter={(value) => [`${Math.round(Number(value) * 10) / 10} kg`, "e1RM estimado"]}
               />
               <Line
                 type="monotone"
                 dataKey="oneRm"
                 name="e1RM estimado"
-                stroke="#d4af37"
+                stroke={CHART.accent}
                 strokeWidth={2}
                 dot={{ r: 2 }}
               />
@@ -226,7 +227,7 @@ function BlockComparison({
         action={
           <Link
             href="/planner"
-            className="text-xs font-medium text-gold underline underline-offset-4 hover:text-gold-bright"
+            className="text-xs font-medium text-accent underline underline-offset-4 hover:text-accent-bright"
           >
             Ir al Planificador
           </Link>
@@ -364,7 +365,7 @@ export function AnalysisView({
               action={
                 <Link
                   href="/training"
-                  className="text-xs font-medium text-gold underline underline-offset-4 hover:text-gold-bright"
+                  className="text-xs font-medium text-accent underline underline-offset-4 hover:text-accent-bright"
                 >
                   Ir a Training Center
                 </Link>

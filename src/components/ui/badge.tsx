@@ -1,10 +1,10 @@
 import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
 
-type Tone = "gold" | "ok" | "warn" | "bad" | "info" | "neutral";
+type Tone = "accent" | "ok" | "warn" | "bad" | "info" | "neutral";
 
 const tones: Record<Tone, string> = {
-  gold: "bg-gold/10 text-gold border-gold/25",
+  accent: "bg-accent/10 text-accent border-accent/25",
   ok: "bg-ok/10 text-ok border-ok/25",
   warn: "bg-warn/10 text-warn border-warn/25",
   bad: "bg-bad/10 text-bad border-bad/25",
@@ -24,7 +24,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+        "inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em]",
         tones[tone],
         className,
       )}

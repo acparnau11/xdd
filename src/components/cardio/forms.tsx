@@ -36,7 +36,7 @@ export function CardioForm() {
             name="activity"
             list="cardio-activities"
             required
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
             placeholder="Cinta, correr…"
           />
           <datalist id="cardio-activities">

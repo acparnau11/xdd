@@ -9,9 +9,9 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gold text-void font-semibold hover:bg-gold-bright active:scale-[0.98] disabled:hover:bg-gold",
+    "bg-accent text-on-accent font-bold tracking-tight hover:bg-accent-bright active:scale-[0.98] disabled:hover:bg-accent",
   secondary:
-    "bg-steel text-bone border border-edge hover:border-gold-dim hover:text-gold active:scale-[0.98]",
+    "bg-transparent text-bone border border-edge hover:border-accent hover:text-accent active:scale-[0.98]",
   ghost: "text-ash hover:text-bone hover:bg-steel/60",
   danger: "bg-bad/15 text-bad border border-bad/30 hover:bg-bad/25",
 };

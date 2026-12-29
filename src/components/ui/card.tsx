@@ -11,7 +11,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-edge bg-graphite/80 backdrop-blur-sm",
+        "rounded-xl border border-edge bg-carbon",
         className,
       )}
     >
@@ -39,7 +39,9 @@ export function CardHeader({
       )}
     >
       <div className="min-w-0">
-        <h3 className="text-sm font-semibold tracking-wide text-bone">{title}</h3>
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-bone">
+          {title}
+        </h3>
         {subtitle && <p className="mt-0.5 text-xs text-ash">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

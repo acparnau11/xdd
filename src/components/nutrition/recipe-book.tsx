@@ -150,9 +150,9 @@ function RecipeEditor({
   return (
     <form
       action={action}
-      className="flex flex-col gap-3 rounded-lg border border-gold/25 bg-gold/5 p-3"
+      className="flex flex-col gap-3 rounded-lg border border-accent/25 bg-accent/5 p-3"
     >
-      <p className="text-xs font-semibold tracking-wide text-gold uppercase">
+      <p className="text-xs font-semibold tracking-wide text-accent uppercase">
         {initial ? `Editar receta: ${initial.name}` : "Nueva receta"}
       </p>
       <input type="hidden" name="recipe_id" value={initial?.id ?? ""} />
@@ -257,9 +257,9 @@ function TemplateEditor({
   return (
     <form
       action={action}
-      className="flex flex-col gap-3 rounded-lg border border-gold/25 bg-gold/5 p-3"
+      className="flex flex-col gap-3 rounded-lg border border-accent/25 bg-accent/5 p-3"
     >
-      <p className="text-xs font-semibold tracking-wide text-gold uppercase">
+      <p className="text-xs font-semibold tracking-wide text-accent uppercase">
         {initial ? `Editar plantilla: ${initial.name}` : "Nueva plantilla"}
       </p>
       <input type="hidden" name="template_id" value={initial?.id ?? ""} />

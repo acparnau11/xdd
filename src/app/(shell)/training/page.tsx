@@ -242,7 +242,7 @@ export default async function TrainingPage() {
         </div>
         <Link
           href="/training/analysis"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-graphite/80 px-3 py-2 text-xs font-medium text-ash transition-colors hover:border-gold/40 hover:text-gold"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-edge bg-graphite/80 px-3 py-2 text-xs font-medium text-ash transition-colors hover:border-accent/40 hover:text-accent"
         >
           <TrendingUp className="size-3.5" aria-hidden />
           Análisis de entrenamiento

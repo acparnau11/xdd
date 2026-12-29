@@ -75,7 +75,7 @@ export function TdeeCalculator() {
           result.bmrKatch !== null ? (
             <button
               onClick={() => setUseKatch(!useKatch)}
-              className="text-[11px] text-gold underline underline-offset-2"
+              className="text-[11px] text-accent underline underline-offset-2"
             >
               {useKatch ? "Usar Mifflin" : "Usar Katch-McArdle"}
             </button>

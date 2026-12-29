@@ -161,7 +161,7 @@ export function PhotoGallery({ photos }: { photos: PhotoRow[] }) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone focus:border-accent-dim focus:outline-none"
           >
             {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
@@ -178,7 +178,7 @@ export function PhotoGallery({ photos }: { photos: PhotoRow[] }) {
             value={uploadNote}
             onChange={(e) => setUploadNote(e.target.value)}
             placeholder="p. ej. post-descarga, buena luz…"
-            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-gold-dim focus:outline-none"
+            className="h-10 rounded-lg border border-edge bg-carbon px-3 text-sm text-bone placeholder:text-dim focus:border-accent-dim focus:outline-none"
           />
         </label>
         <Button
@@ -212,8 +212,8 @@ export function PhotoGallery({ photos }: { photos: PhotoRow[] }) {
 
       {/* Comparador */}
       {comparing && (
-        <div className="rounded-lg border border-gold/25 bg-gold/5 p-3">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-gold uppercase">
+        <div className="rounded-lg border border-accent/25 bg-accent/5 p-3">
+          <p className="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">
             Comparador
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -256,7 +256,7 @@ export function PhotoGallery({ photos }: { photos: PhotoRow[] }) {
                 key={p.id}
                 className={cn(
                   "group relative flex flex-col gap-1 rounded-lg border p-2 transition-colors",
-                  isSelected ? "border-gold/60 bg-gold/5" : "border-edge bg-carbon/60",
+                  isSelected ? "border-accent/60 bg-accent/5" : "border-edge bg-carbon/60",
                 )}
               >
                 <button
@@ -282,7 +282,7 @@ export function PhotoGallery({ photos }: { photos: PhotoRow[] }) {
                     </div>
                   )}
                   {isSelected && (
-                    <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-gold text-void">
+                    <span className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-accent text-on-accent">
                       <Check className="size-3.5" aria-hidden />
                     </span>
                   )}

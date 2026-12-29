@@ -100,7 +100,7 @@ function SectionList({
 }: {
   title: string;
   items: string[];
-  tone: "gold" | "ok" | "warn" | "bad" | "info" | "neutral";
+  tone: "accent" | "ok" | "warn" | "bad" | "info" | "neutral";
   badge: string;
 }) {
   if (items.length === 0) return null;
@@ -140,7 +140,7 @@ function ReportCard({ report }: { report: ReportRow }) {
         action={<AcceptanceButtons id={report.id} accepted={report.accepted} />}
       />
       <CardBody className="flex flex-col gap-4">
-        <SectionList title="Hechos medidos" items={c.measured_facts} tone="gold" badge="hecho" />
+        <SectionList title="Hechos medidos" items={c.measured_facts} tone="accent" badge="hecho" />
         <SectionList title="Tendencias estadísticas" items={c.trends} tone="info" badge="tendencia" />
         <SectionList title="Hipótesis (posibles causas)" items={c.hypotheses} tone="warn" badge="hipótesis" />
         <SectionList title="Aspectos a revisar / objetivos" items={c.recommendations} tone="bad" badge="revisar" />

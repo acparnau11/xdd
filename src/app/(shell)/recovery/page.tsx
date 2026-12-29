@@ -172,7 +172,7 @@ export default async function RecoveryPage() {
                   <span className="w-40 shrink-0 text-xs text-ash">{c.name}</span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-steel">
                     <div
-                      className="h-full rounded-full bg-gold transition-all"
+                      className="h-full rounded-full bg-accent transition-all"
                       style={{ width: `${Math.round(c.normalized * 100)}%` }}
                     />
                   </div>
